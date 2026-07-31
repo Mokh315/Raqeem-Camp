@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رَقِيم · RAQEEM — استوديو برمجيات من نواكشوط، يعمل مع العالم</title>
+<meta name="description" content="رَقِيم: استوديو برمجيات من مجموعة بَيْدَر. مواقع ومنصات وأنظمة مدارس وتطبيقات — نطاق مكتوب وأسعار معلنة وضمان 90 يوماً. · RAQEEM: a software studio from BAYDAR Group — written scope, published prices, 90-day warranty. AR · EN · FR.">
+
+<!-- معاينة الرابط بالعربية لأن أول قناة توزيع عربية · the link preview is Arabic-first
+     because the first distribution channel is Arabic. للمشاركات الدولية أرفق صورة
+     assets/english/ مباشرةً في المنشور، فهي تحلّ محلّ المعاينة تلقائياً. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_MR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:title" content="رَقِيم — بنينا أنظمتنا بأنفسنا قبل أن نبيع الخدمة">
+<meta property="og:description" content="ست أنظمة عاملة بنيناها داخلياً · أسعار معلنة · نطاق مكتوب · ضمان 90 يوماً — عربي · إنجليزي · فرنسي.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='none' stroke='%2316283D' stroke-width='8' stroke-linejoin='round' d='M22 30 A8 8 0 0 1 30 22 H74 L98 46 V90 A8 8 0 0 1 90 98 H30 A8 8 0 0 1 22 90 Z'/%3E%3Cpath fill='none' stroke='%2316283D' stroke-width='6' stroke-linecap='round' d='M38 52 H62 M38 66 H74 M38 80 H56'/%3E%3Cpath fill='none' stroke='%23C8963E' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' d='M70 74 L80 80 L70 86'/%3E%3Ccircle fill='%23C8963E' cx='78' cy='52' r='5'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --ink:#16283D; --ink-d:#0B1522; --ink-m:#1E3554; --gold:#C8963E; --gold-l:#E8CE96;
+  --teal:#2E9B87; --teal-d:#1E7565; --wa:#25D366;
+  --cream:#F6F1E7; --paper:#FBFAF8; --line:#E4E8ED;
+  --text:#14202C; --muted:#5C6B7A; --dim:#8A9AAA;
+  --r:18px; --r-sm:12px;
+  --sh:0 1px 2px rgba(11,21,34,.04), 0 12px 36px rgba(11,21,34,.08);
+  --sh-lg:0 2px 6px rgba(11,21,34,.05), 0 24px 60px rgba(11,21,34,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Kufi Arabic","Segoe UI",system-ui,Arial,sans-serif;
+  color:var(--text);background:#fff;line-height:1.75;font-size:16.5px;
+  -webkit-font-smoothing:antialiased;padding-bottom:76px;overflow-x:hidden;
+}
+html[dir=ltr] body{font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.22;font-weight:800;letter-spacing:-.018em}
+html[dir=rtl] h1,html[dir=rtl] h2{line-height:1.35}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.center{text-align:center}
+img{max-width:100%}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- setup warning ---------- */
+#setup{display:none;background:#7A2A1B;color:#fff;padding:11px 0;font-size:.85rem;font-weight:700;text-align:center}
+#setup.on{display:block}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.93);
+  backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{font-size:1.28rem;font-weight:800;color:var(--ink);line-height:1}
+.brand small{display:block;font-size:.58rem;font-weight:700;color:var(--dim);letter-spacing:.15em;line-height:1.6}
+.ctrl{display:flex;align-items:center;gap:8px}
+.seg{display:flex;gap:2px;background:var(--cream);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;font:inherit;font-size:.75rem;font-weight:800;color:var(--muted);
+  padding:.3rem .7rem;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:hover:not(.on){color:var(--ink)}
+select.region{border:1.5px solid var(--line);border-radius:999px;padding:.4rem .8rem;font:inherit;
+  font-size:.78rem;font-weight:700;color:var(--ink);background:#fff;cursor:pointer;max-width:190px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:.88rem 1.8rem;
+  border-radius:999px;font-weight:800;font-size:1rem;cursor:pointer;border:1.6px solid transparent;
+  transition:transform .16s,filter .16s,background .16s;font-family:inherit;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#02301A;box-shadow:0 8px 22px rgba(37,211,102,.32)}
+.btn-mail{background:var(--gold);color:#2A1D05;box-shadow:0 8px 22px rgba(200,150,62,.3)}
+.btn-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+.btn-o:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-d{background:var(--ink);color:#fff}
+.btn-sm{padding:.5rem 1.15rem;font-size:.85rem}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink-d);color:#fff;padding:70px 0 78px;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(2px)}
+.orb-1{inset-inline-end:-180px;top:-230px;width:640px;height:640px;background:radial-gradient(circle at 35% 35%,var(--ink-m),var(--ink-d) 70%)}
+.orb-2{inset-inline-start:-140px;bottom:-280px;width:460px;height:460px;background:var(--gold);opacity:.1}
+.orb-3{inset-inline-end:22%;bottom:-150px;width:260px;height:260px;background:var(--teal);opacity:.13}
+.hero .wrap{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:9px;background:rgba(200,150,62,.15);
+  border:1px solid rgba(232,206,150,.4);color:var(--gold-l);border-radius:999px;
+  padding:.42rem 1.1rem;font-size:.79rem;font-weight:800;margin-bottom:26px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 0 rgba(200,150,62,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(200,150,62,0)}100%{box-shadow:0 0 0 0 rgba(200,150,62,0)}}
+.hero h1{font-size:clamp(1.85rem,5.2vw,3.7rem);max-width:20ch;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{font-size:clamp(1.02rem,1.8vw,1.24rem);max-width:60ch;color:#AEC0D2;margin-bottom:34px}
+.cta{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+.cta .hint{font-size:.8rem;color:var(--dim)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.11);
+  margin-top:52px;border-radius:var(--r);overflow:hidden}
+.trust div{background:var(--ink-d);padding:20px 12px;text-align:center}
+.trust b{display:block;font-size:1.6rem;color:var(--gold);line-height:1.15}
+.trust span{font-size:.74rem;color:var(--dim);display:block;margin-top:3px}
+
+/* ---------- reach strip ---------- */
+.reach{background:var(--ink-m);color:#fff;padding:18px 0;overflow:hidden}
+.reach .wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center;
+  font-size:.86rem;font-weight:700;color:#C3D4E4}
+.reach span{display:inline-flex;align-items:center;gap:7px}
+.reach b{color:var(--gold-l)}
+
+/* ---------- sections ---------- */
+section{padding:78px 0}
+.alt{background:var(--paper)}
+.dark{background:var(--ink);color:#fff}
+.head{max-width:62ch;margin:0 auto 44px}
+.tag{font-size:.73rem;font-weight:900;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;
+  display:block;margin-bottom:12px}
+.head h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin-bottom:14px;color:var(--ink)}
+.dark .head h2{color:#fff}
+.head p{color:var(--muted);font-size:1.02rem}
+.dark .head p{color:#9FB4C8}
+
+/* ---------- pains ---------- */
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;
+  border-top:3px solid #B4462F}
+.pain .q{font-size:1.02rem;font-weight:800;color:#8C3320;margin-bottom:9px}
+.pain p{font-size:.91rem;color:var(--muted)}
+
+/* ---------- services ---------- */
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;
+  display:flex;flex-direction:column;gap:12px;transition:transform .22s,box-shadow .22s,border-color .22s;
+  position:relative;overflow:hidden}
+.svc:hover{transform:translateY(-5px);box-shadow:var(--sh-lg);border-color:var(--teal)}
+.svc .ic{width:50px;height:50px;border-radius:14px;background:var(--cream);display:grid;place-items:center;font-size:1.45rem}
+.svc h3{font-size:1.1rem;color:var(--ink)}
+.svc p{font-size:.91rem;color:var(--muted);flex:1}
+.svc .inc{font-size:.82rem;color:#46586A;background:var(--paper);border-radius:var(--r-sm);padding:11px 13px}
+.svc .from{padding-top:13px;border-top:1px dashed var(--line);display:flex;align-items:baseline;
+  justify-content:space-between;gap:10px;flex-wrap:wrap}
+.svc .from .p{font-size:1.45rem;font-weight:900;color:var(--teal-d);line-height:1.1}
+.svc .from .p small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+.svc .from .d{font-size:.8rem;color:var(--muted);font-weight:700}
+.svc .go{background:var(--wa);color:#02301A;border:0;border-radius:999px;padding:.62rem 1rem;
+  font:inherit;font-weight:800;font-size:.87rem;cursor:pointer;transition:filter .15s}
+.svc .go:hover{filter:brightness(1.07)}
+.svc.star{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,150,62,.13)}
+.svc .rib{position:absolute;inset-inline-start:0;top:0;background:var(--gold);color:#2A1D05;
+  font-size:.68rem;font-weight:900;padding:.25rem .8rem;border-end-end-radius:10px}
+
+/* ---------- offer ---------- */
+.offer{background:linear-gradient(140deg,#16283D 0%,#254262 100%);color:#fff;border-radius:24px;
+  padding:44px 36px;position:relative;overflow:hidden}
+.offer::after{content:"";position:absolute;inset-inline-end:-100px;top:-110px;width:320px;height:320px;
+  border-radius:50%;background:var(--gold);opacity:.13}
+.offer h2{font-size:clamp(1.45rem,3.2vw,2.05rem);margin-bottom:12px;position:relative}
+.offer>p{color:#B0C4D8;max-width:62ch;position:relative;margin-bottom:28px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:18px;position:relative}
+.tier{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:24px}
+.tier.hot{border-color:var(--gold);background:rgba(200,150,62,.12)}
+.tier .n{font-size:.72rem;font-weight:900;color:var(--gold);letter-spacing:.13em;margin-bottom:8px}
+.tier h4{font-size:1.12rem;margin-bottom:10px}
+.tier p{font-size:.88rem;color:#BCCDDD}
+.tier .why{font-size:.78rem;color:#8DA3B8;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.11)}
+
+/* ---------- work with us (3 doors) ---------- */
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.door{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;
+  display:flex;flex-direction:column;gap:13px;transition:.2s}
+.door:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.door .num{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-weight:900;font-size:1.05rem}
+.door.d2 .num{background:var(--gold);color:#2A1D05}
+.door.d3 .num{background:var(--teal)}
+.door h3{font-size:1.1rem;color:var(--ink)}
+.door p{font-size:.92rem;color:var(--muted);flex:1}
+.door .kv{font-size:.85rem;background:var(--cream);border-radius:var(--r-sm);padding:12px 14px;font-weight:700;color:var(--ink)}
+
+/* ---------- table ---------- */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th{background:var(--ink);color:#fff;padding:14px 13px;text-align:start;font-size:.83rem;font-weight:800}
+td{padding:13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:nth-child(even) td{background:var(--paper)}
+.pr{font-weight:900;color:var(--ink);white-space:nowrap;font-size:1.02rem}
+.pr small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(206px,1fr));gap:18px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.step .n{counter-increment:s;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#2A1D05;
+  display:grid;place-items:center;font-weight:900;margin-bottom:13px}
+.step .n::before{content:counter(s)}
+.step h4{font-size:1.01rem;color:var(--ink);margin-bottom:6px}
+.step p{font-size:.87rem;color:var(--muted)}
+
+/* ---------- faq ---------- */
+.faq{max-width:840px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:12px;overflow:hidden}
+details[open]{border-color:var(--teal)}
+summary{padding:17px 22px;cursor:pointer;font-weight:800;font-size:.97rem;color:var(--ink);list-style:none;
+  display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--gold);font-weight:800;flex:none}
+details[open] summary::after{content:"−"}
+details p{padding:0 22px 20px;font-size:.91rem;color:var(--muted)}
+
+/* ---------- form ---------- */
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;max-width:680px;margin:0 auto;
+  box-shadow:var(--sh)}
+label{display:block;font-size:.82rem;font-weight:800;color:var(--ink);margin:0 0 7px}
+input,select,textarea{width:100%;padding:.78rem .95rem;border:1.5px solid var(--line);border-radius:var(--r-sm);
+  font:inherit;font-size:.95rem;background:#fff;color:var(--text);transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,155,135,.12)}
+.row{display:grid;gap:15px;margin-bottom:15px}
+.row2{grid-template-columns:1fr 1fr}
+.send{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.send .btn{flex:1;min-width:190px}
+
+/* ---------- contact ---------- */
+.contact{background:var(--ink-d);color:#fff}
+.contact .head h2{color:#fff}.contact .head p{color:#9FB4C8}
+.cinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:34px}
+.cinfo div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-sm);padding:18px;text-align:center}
+.cinfo b{display:block;color:var(--gold);font-size:.76rem;letter-spacing:.1em;margin-bottom:6px}
+.cinfo span{font-size:.94rem;color:#D3E0EC;word-break:break-word}
+
+footer{background:#070E17;color:#7A8B9C;padding:44px 0;font-size:.86rem}
+.fbar{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer strong{color:#fff}
+
+/* ---------- floating bar ---------- */
+.float{position:fixed;inset-block-end:0;inset-inline:0;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:11px 0;z-index:60;
+  box-shadow:0 -4px 24px rgba(11,21,34,.1)}
+.float .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.float .t{font-size:.88rem;font-weight:800;color:var(--ink)}
+.float .t span{display:block;font-size:.75rem;font-weight:500;color:var(--muted)}
+.float .btns{display:flex;gap:9px}
+
+@media(max-width:900px){.trust{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){
+  .row2{grid-template-columns:1fr}
+  section{padding:54px 0}
+  .hero{padding:48px 0 58px}
+  .offer{padding:32px 22px}
+  .float .t{display:none}
+  .float .btns{width:100%}
+  .float .btns .btn{flex:1}
+  .nav{height:auto;padding:11px 0;flex-wrap:wrap}
+  select.region{max-width:none;flex:1 1 100%;font-size:.78rem;text-overflow:ellipsis}
+  .hero .lead{font-size:1rem}
+}
+</style>
+</head>
+<body>
+
+<div id="setup"></div>
+
+<header><div class="wrap nav">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <path fill="none" stroke="#16283D" stroke-width="8" stroke-linejoin="round"
+        d="M22 30 A8 8 0 0 1 30 22 H74 L98 46 V90 A8 8 0 0 1 90 98 H30 A8 8 0 0 1 22 90 Z"/>
+      <path fill="none" stroke="#16283D" stroke-width="6" stroke-linecap="round" d="M38 52 H62 M38 66 H74 M38 80 H56"/>
+      <path fill="none" stroke="#C8963E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M70 74 L80 80 L70 86"/>
+      <circle fill="#C8963E" cx="78" cy="52" r="5"/>
+    </svg>
+    <div><b id="brandName">رَقِيم</b><small>BAYDAR GROUP</small></div>
+  </a>
+  <div class="ctrl">
+    <select class="region" id="regionSel"></select>
+    <div class="seg" id="langSeg">
+      <button data-lang="ar">ع</button><button data-lang="en">EN</button><button data-lang="fr">FR</button>
+    </div>
+  </div>
+</div></header>
+
+<div class="hero" id="top">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="wrap">
+    <span class="badge"><i class="dot"></i><span id="t-badge"></span></span>
+    <h1 id="t-h1"></h1>
+    <p class="lead" id="t-lead"></p>
+    <div class="cta">
+      <button class="btn btn-wa" data-cta="wa"><span>💬</span><span id="t-ctaWa"></span></button>
+      <button class="btn btn-mail" data-cta="mail"><span>✉</span><span id="t-ctaMail"></span></button>
+      <a class="btn btn-o" href="#pricing" id="t-ctaPrices"></a>
+    </div>
+    <div class="trust" id="trust"></div>
+  </div>
+</div>
+
+<div class="reach"><div class="wrap" id="reach"></div></div>
+
+<section class="rv"><div class="wrap">
+  <div class="head center"><span class="tag" id="t-tagPain"></span><h2 id="t-hPain"></h2><p id="t-pPain"></p></div>
+  <div class="pains" id="pains"></div>
+</div></section>
+
+<section class="alt rv" id="services"><div class="wrap">
+  <div class="head center"><span class="tag" id="t-tagSvc"></span><h2 id="t-hSvc"></h2><p id="t-pSvc"></p></div>
+  <div class="svcs" id="svcs"></div>
+</div></section>
+
+<section class="rv"><div class="wrap">
+  <div class="offer">
+    <h2 id="t-hOffer"></h2>
+    <p id="t-pOffer"></p>
+    <div class="tiers" id="tiers"></div>
+  </div>
+</div></section>
+
+<section class="dark rv"><div class="wrap">
+  <div class="head center"><span class="tag" id="t-tagProof"></span><h2 id="t-hProof"></h2><p id="t-pProof"></p></div>
+  <div class="tiers" id="proof"></div>
+</div></section>
+
+<section class="alt rv" id="pricing"><div class="wrap">
+  <div class="head center"><span class="tag" id="t-tagPrice"></span><h2 id="t-hPrice"></h2><p id="t-pPrice"></p></div>
+  <div class="tbl"><table>
+    <thead><tr><th id="th1"></th><th id="th2"></th><th id="th3"></th><th id="th4"></th></tr></thead>
+    <tbody id="ptbody"></tbody>
+  </table></div>
+  <p class="center" style="margin-top:22px;font-size:.92rem;color:var(--muted)" id="t-priceRule"></p>
+</div></section>
+
+<section class="rv" id="work"><div class="wrap">
+  <div class="head center"><span class="tag" id="t-tagDoors"></span><h2 id="t-hDoors"></h2><p id="t-pDoors"></p></div>
+  <div class="doors" id="doors"></div>
+</div></section>
+
+<section class="alt rv"><div class="wrap">
+  <div class="head center"><span class="tag" id="t-tagHow"></span><h2 id="t-hHow"></h2></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="rv"><div class="wrap">
+  <div class="head center"><span class="tag" id="t-tagFaq"></span><h2 id="t-hFaq"></h2></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+
+<section class="contact rv" id="contact"><div class="wrap">
+  <div class="head center"><span class="tag" id="t-tagCt"></span><h2 id="t-hCt"></h2><p id="t-pCt"></p></div>
+  <div class="form">
+    <div class="row row2">
+      <div><label id="l-name"></label><input id="f_name"></div>
+      <div><label id="l-org"></label><input id="f_org"></div>
+    </div>
+    <div class="row row2">
+      <div><label id="l-country"></label><input id="f_country"></div>
+      <div><label id="l-svc"></label><select id="f_svc"></select></div>
+    </div>
+    <div class="row row2">
+      <div><label id="l-when"></label><select id="f_when"></select></div>
+      <div><label id="l-budget"></label><select id="f_budget"></select></div>
+    </div>
+    <div class="row"><div><label id="l-msg"></label><textarea id="f_msg" rows="3"></textarea></div></div>
+    <div class="send">
+      <button class="btn btn-wa" id="sendWa"><span>💬</span><span id="t-sendWa"></span></button>
+      <button class="btn btn-mail" id="sendMail"><span>✉</span><span id="t-sendMail"></span></button>
+    </div>
+    <p style="font-size:.79rem;color:var(--muted);text-align:center;margin-top:14px" id="t-privacy"></p>
+  </div>
+  <div class="cinfo" id="cinfo"></div>
+</div></section>
+
+<footer><div class="wrap fbar">
+  <div><strong>RAQEEM</strong> — <span id="t-fTag"></span></div>
+  <div id="t-fRights"></div>
+</div></footer>
+
+<div class="float"><div class="wrap">
+  <div class="t"><span id="t-floatT"></span><span id="t-floatS"></span></div>
+  <div class="btns">
+    <button class="btn btn-wa btn-sm" data-cta="wa">💬 <span id="t-floatWa"></span></button>
+    <button class="btn btn-d btn-sm" data-cta="mail">✉ <span id="t-floatMail"></span></button>
+  </div>
+</div></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════════
+   ①  بياناتك — عدّل هنا فقط  |  Your data — edit here only
+   ══════════════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  whatsapp: '22249149368',                 // دولي بلا + | international, no +
+  phoneDisplay: '+222 49 14 93 68',
+  email: 'med.mokhtar66@yahoo.fr',
+  contactName: { ar: 'شعيب', en: 'Chouaib', fr: 'Chouaib' },
+  city: { ar: 'نواكشوط', en: 'Nouakchott', fr: 'Nouakchott' },
+  referralPct: 10,                         // عمولة الإحالة | referral commission %
+};
+/* ══════════════════════════════════════════════════════════════════════════ */
+
+/* ---------- المناطق والعملات | Regions & currencies ---------- */
+const REGIONS = {
+  mr:   { cur:'MRU', pos:'after', dec:0,
+          nm:{ar:'موريتانيا وغرب أفريقيا',en:'Mauritania & West Africa',fr:'Mauritanie & Afrique de l’Ouest'},
+          sym:{ar:'أوقية جديدة',en:'MRU',fr:'MRU'}, primary:'wa' },
+  gulf: { cur:'USD', pos:'before', dec:0,
+          nm:{ar:'الخليج والشرق الأوسط',en:'Gulf & Middle East',fr:'Golfe & Moyen-Orient'},
+          sym:{ar:'$',en:'$',fr:'$'}, primary:'wa' },
+  afr:  { cur:'USD', pos:'before', dec:0,
+          nm:{ar:'بقية أفريقيا',en:'Rest of Africa',fr:'Reste de l’Afrique'},
+          sym:{ar:'$',en:'$',fr:'$'}, primary:'wa' },
+  eu:   { cur:'EUR', pos:'before', dec:0,
+          nm:{ar:'أوروبا',en:'Europe',fr:'Europe'},
+          sym:{ar:'€',en:'€',fr:'€'}, primary:'mail' },
+  na:   { cur:'USD', pos:'before', dec:0,
+          nm:{ar:'أمريكا الشمالية',en:'North America',fr:'Amérique du Nord'},
+          sym:{ar:'$',en:'$',fr:'$'}, primary:'mail' },
+};
+
+/* ---------- الخدمات | Services ----------
+   الأسعار لكل منطقة: [mr, gulf, afr, eu, na]                                */
+const SERVICES = [
+  { id:'card', ic:'⚡', star:true,
+    nm:{ar:'بطاقة رقمية — صفحة واحدة',en:'Digital one-pager',fr:'Carte numérique — une page'},
+    d:{ar:'صفحة واحدة احترافية تحمل خدماتك وأسعارك وزر تواصل مباشر. أسرع طريقة لتوجد على الإنترنت.',
+       en:'One polished page carrying your services, prices and a direct contact button. The fastest way to exist online.',
+       fr:'Une page soignée avec vos services, vos prix et un bouton de contact direct. La façon la plus rapide d’exister en ligne.'},
+    inc:{ar:'صفحة واحدة · زر واتساب · خريطة · معاينة رابط احترافية · نطاق فرعي مجاني',
+         en:'One page · contact button · map · rich link preview · free subdomain',
+         fr:'Une page · bouton contact · carte · aperçu de lien · sous-domaine gratuit'},
+    dur:{ar:'5 أيام',en:'5 days',fr:'5 jours'},
+    p:{mr:18000, gulf:900, afr:750, eu:1050, na:1350} },
+
+  { id:'site', ic:'🌐',
+    nm:{ar:'موقع تعريفي للمؤسسة',en:'Corporate website',fr:'Site vitrine institutionnel'},
+    d:{ar:'موقع مؤسسي بلوحة تحرير محتوى، متعدد اللغات، محسَّن لجوجل ويعمل على الهاتف.',
+       en:'An institutional site with a CMS, multilingual, search-optimised and mobile-first.',
+       fr:'Un site institutionnel avec CMS, multilingue, optimisé SEO et pensé mobile.'},
+    inc:{ar:'حتى 6 صفحات · نموذج تواصل · لوحة تحرير · تدريب ساعة · ضمان 30 يوماً',
+         en:'Up to 6 pages · contact form · CMS · 1h training · 30-day warranty',
+         fr:'Jusqu’à 6 pages · formulaire · CMS · 1h de formation · garantie 30 jours'},
+    dur:{ar:'3 أسابيع',en:'3 weeks',fr:'3 semaines'},
+    p:{mr:38000, gulf:1900, afr:1600, eu:2200, na:2850} },
+
+  { id:'digi', ic:'📄',
+    nm:{ar:'رقمنة الإجراءات الورقية',en:'Paperwork digitisation',fr:'Dématérialisation'},
+    d:{ar:'تحويل السجلات والملفات الورقية إلى نظام يُبحث فيه ويُدقَّق — أسرع نقطة بداية لأي مؤسسة.',
+       en:'Turn paper files and registers into a searchable, auditable system — the fastest starting point for any organisation.',
+       fr:'Transformer registres et dossiers papier en système consultable et auditable.'},
+    inc:{ar:'نماذج إلكترونية · بحث فوري · أرشيف · سجل من عدّل ومتى · تدريب',
+         en:'E-forms · instant search · archive · full change log · training',
+         fr:'Formulaires · recherche · archives · journal des modifications · formation'},
+    dur:{ar:'3 أسابيع',en:'3 weeks',fr:'3 semaines'},
+    p:{mr:55000, gulf:2750, afr:2300, eu:3200, na:4100} },
+
+  { id:'plat', ic:'🧩',
+    nm:{ar:'متجر إلكتروني أو منصة متخصصة',en:'E-commerce or bespoke platform',fr:'Boutique ou plateforme sur mesure'},
+    d:{ar:'متجر، سوق إلكتروني، منصة حجوزات، بوابة خدمات، أو منصة اشتراكات — تُبنى لحاجتك أنت.',
+       en:'A store, marketplace, booking platform, service portal or subscription product — built for your case.',
+       fr:'Boutique, place de marché, réservation, portail ou abonnements — bâtis pour votre cas.'},
+    inc:{ar:'حتى 200 منتج أو 12 شاشة · لوحة إدارة · تكامل خارجي · تقارير · تدريب',
+         en:'Up to 200 products or 12 screens · admin panel · one integration · reports · training',
+         fr:'Jusqu’à 200 produits ou 12 écrans · admin · une intégration · rapports · formation'},
+    dur:{ar:'7 أسابيع',en:'7 weeks',fr:'7 semaines'},
+    p:{mr:120000, gulf:6000, afr:5000, eu:7000, na:9000} },
+
+  { id:'school', ic:'🎓',
+    nm:{ar:'نظام إدارة مدرسة أو مركز تكوين',en:'School or training-centre system',fr:'Gestion scolaire ou centre de formation'},
+    d:{ar:'تسجيل الطلاب، تحصيل الرسوم ومتابعة المتأخرات، الحضور، النتائج، وشهادات برمز تحقق.',
+       en:'Enrolment, fee collection and arrears tracking, attendance, results, and certificates with a verification code.',
+       fr:'Inscriptions, frais et impayés, présence, résultats et attestations à code de vérification.'},
+    inc:{ar:'التسجيل والرسوم والحضور · لوحة متأخرات · رسائل لأولياء الأمور · تدريب',
+         en:'Enrolment, fees & attendance · arrears board · parent messaging · training',
+         fr:'Inscriptions, frais, présence · impayés · messages parents · formation'},
+    dur:{ar:'8 أسابيع',en:'8 weeks',fr:'8 semaines'},
+    p:{mr:190000, gulf:9500, afr:7900, eu:11000, na:14000} },
+
+  { id:'erp', ic:'🏢',
+    nm:{ar:'نظام إدارة مؤسسة',en:'Business management system',fr:'Système de gestion d’entreprise'},
+    d:{ar:'إدارة المخزون والمبيعات أو الموظفين أو العملاء — نظام واحد بدل خمسة دفاتر وملفات إكسل.',
+       en:'Stock and sales, staff or customers — one system instead of five notebooks and a pile of spreadsheets.',
+       fr:'Stock et ventes, personnel ou clients — un système au lieu de cinq cahiers et des tableurs.'},
+    inc:{ar:'وحدتان تشغيليتان · صلاحيات حسب الدور · تقارير · تصدير محاسبي · تدريب',
+         en:'Two modules · role-based access · reports · accounting export · training',
+         fr:'Deux modules · droits par rôle · rapports · export comptable · formation'},
+    dur:{ar:'10 أسابيع',en:'10 weeks',fr:'10 semaines'},
+    p:{mr:240000, gulf:12000, afr:10000, eu:14000, na:18000} },
+
+  { id:'app', ic:'📱',
+    nm:{ar:'تطبيق جوال متخصص',en:'Bespoke mobile app',fr:'Application mobile sur mesure'},
+    d:{ar:'تطبيق أندرويد يعمل حتى مع ضعف الشبكة، مع إشعارات فورية ونسخة ويب من الشيفرة نفسها.',
+       en:'An Android app that keeps working on a weak network, with push notifications and a web build from the same codebase.',
+       fr:'Une app Android qui fonctionne en réseau faible, notifications incluses et build web du même code.'},
+    inc:{ar:'حتى 10 شاشات · حساب مستخدم · إشعارات · نشر على المتجر · نسخة ويب',
+         en:'Up to 10 screens · user accounts · notifications · store publishing · web build',
+         fr:'Jusqu’à 10 écrans · comptes · notifications · publication store · version web'},
+    dur:{ar:'10 أسابيع',en:'10 weeks',fr:'10 semaines'},
+    p:{mr:280000, gulf:14000, afr:11700, eu:16500, na:21000} },
+];
+
+/* ---------- النصوص | Copy ---------- */
+const T = {
+ar:{
+  brand:'رَقِيم',
+  badge:'عرض التأسيس — أول 3 عملاء في العالم',
+  h1:'لم نتعلّم على حساب عملائنا — |بنينا أنظمتنا أولاً|.',
+  lead:'رَقِيم استوديو برمجيات من مجموعة بَيْدَر في نواكشوط. بنينا وشغّلنا داخلياً أنظمة ثلاث مؤسسات تعليمية ومتجر تجزئة ومنتجَين ماليين رقميين — ثم فتحنا القدرة نفسها للعالم. نعمل عن بُعد مع عملاء في أفريقيا والخليج وأوروبا وأمريكا الشمالية.',
+  ctaWa:'محادثة واتساب', ctaMail:'راسلنا بالبريد', ctaPrices:'الأسعار كاملة ↓',
+  trust:[['6','أنظمة بنيناها بأنفسنا'],['3','لغات عمل: عربي · إنجليزي · فرنسي'],['90','يوم ضمان عيوب'],['0','مفاجآت في الفاتورة']],
+  reach:['🌍 نعمل عن بُعد مع','🇲🇷 غرب أفريقيا','🇸🇦 الخليج','🇪🇺 أوروبا','🇨🇦 كندا','🇺🇸 الولايات المتحدة'],
+
+  tagPain:'هل هذا حالك؟', hPain:'ثلاث قصص نسمعها في كل بلد',
+  pPain:'اختلاف البلد لا يغيّر المشكلة — المؤسسة التي تشتري برمجيات بلا عقد ولا نطاق مكتوب تعاني الشيء نفسه في نواكشوط ومونتريال.',
+  pains:[
+    ['«دفعتُ وما استلمتُ»','مطوّر أخذ نصف المبلغ ثم توقّف عن الرد. لا عقد، ولا نطاق مكتوب، ولا شيفرة بيدك.'],
+    ['«الفاتورة تضاعفت»','بدأ السعر عند رقم وانتهى عند ضعفه، لأن أحداً لم يكتب ما هو داخل النطاق وما هو خارجه.'],
+    ['«اشتغل شهراً ثم توقّف»','لا توثيق، ولا صلاحيات وصول بيدك، ولا أحد يعرف كيف بُني. صرتَ رهينة شخص واحد.']],
+
+  tagSvc:'الخدمات', hSvc:'اضغط على ما تحتاجه — تفتح لك محادثة جاهزة',
+  pSvc:'كل خدمة لها نطاق مكتوب ومدة معلومة وسعر ابتدائي معلن. ما ليس في النطاق يُسعَّر بملحق قبل تنفيذه، لا بعده.',
+  starRib:'الأسرع', askBtn:'اسأل عن هذه الخدمة', from:'تبدأ من',
+
+  hOffer:'عرض التأسيس — ولماذا هو موجود أصلاً',
+  pOffer:'نحن جدد في السوق كخدمة، ونحتاج ثلاثة مشاريع نعرضها للعملاء القادمين. لذلك العرض ليس تخفيضاً مجانياً، بل مقايضة صريحة: تحصل على سعر أفضل، ونحصل على حق عرض عملك.',
+  tiers:[
+    ['أول 3 عملاء','خصم 30% على أي باقة','مقابل حقنا في عرض المشروع ضمن معرض أعمالنا وذكر اسم مؤسستك كمرجع.','إن رفضتَ حق العرض يبقى السعر كاملاً — ولا مشكلة في ذلك إطلاقاً.'],
+    ['أول 10 عملاء','استضافة وصيانة 6 أشهر مجاناً','تشمل التحديثات الأمنية والنسخ الاحتياطي والدعم خلال يومَي عمل.','لا نخفّض السعر هنا — نضيف قيمة. لأن خفض السعر بلا خفض النطاق يعني أننا بالغنا أولاً.'],
+    ['للجميع','عرض سعر مكتوب مجاناً','نطاق مفصّل وجدول زمني وسعر ثابت — دون أي التزام منك، وخلال يومَي عمل.','إن لم تكن الخدمة مناسبة لك سنقول لك ذلك بدل بيعك ما لا تحتاجه.']],
+
+  tagProof:'الفرق', hProof:'حين تسألنا: «هل نفّذتم هذا من قبل؟»',
+  pProof:'لا نُخرج عرضاً تقديمياً. نفتح النظام أمامك في الاجتماع ونشغّله — مهما كان بلدك.',
+  proof:[
+    ['مجموعة تعليمية','جامعة السلام · مركز الدرة الدولي · مدرسة وروضة سنبلة — نعرف مشاكل التسجيل والرسوم والنتائج لأننا نديرها، لا لأننا قرأنا عنها.'],
+    ['متجر تجزئة','متجر مزايا — نعرف كيف يدفع الزبون ولماذا يؤجّل الشراء، من واقع الصندوق لا من تقرير.'],
+    ['منتجان ماليان رقميان','وَصْل و يُسْر — نظام محفظة ومدفوعات ومرابحة، بدفتر محاسبي مزدوج و48 اختباراً آلياً. أصعب ما يمكن بناؤه، وبنيناه.']],
+
+  tagPrice:'شفافية', hPrice:'أسعار معلنة — تتغيّر بحسب منطقتك لا بحسب وجهك',
+  pPrice:'معظم من يعمل في هذا المجال لا يُعلن سعراً. نحن نُعلن. والأسعار تختلف بين المناطق لأن الكلفة والقدرة الشرائية تختلفان — وهذا ما تفعله كل شركة عالمية، لكننا نقوله صراحة. اختر منطقتك من أعلى الصفحة.',
+  th:['الخدمة','تبدأ من','المدة','الباقة الأساسية تشمل'],
+  priceRule:'قاعدتنا في التفاوض: السعر لا ينزل وحده — ينزل النطاق فينزل السعر معه.',
+
+  tagDoors:'ثلاثة أبواب', hDoors:'ثلاث طرق للعمل معنا',
+  pDoors:'ليس كل من يقرأ هذه الصفحة يريد أن يشتري — وبعض أثمن العلاقات تبدأ من الباب الثاني أو الثالث.',
+  doors:[
+    ['عميل','تحتاج موقعاً أو منصة أو نظاماً. نبدأ بمكالمة 30 دقيقة، ثم عرض سعر مكتوب مجاناً، ولا تدفع شيئاً قبل توقيع النطاق.','ابدأ الآن ↓'],
+    ['وسيط إحالة','تعرف مؤسسة تحتاج ما نقدّمه؟ أحِلها إلينا، ولك عمولة 10% من قيمة أول مشروع تُدفع عند استلامنا الدفعة الأولى.','عمولة 10% · تُدفع نقداً أو تحويلاً'],
+    ['شريك تقني','مطوّر أو مصمّم أو مدير مشروع خارج موريتانيا؟ نبني شبكة متعاونين بالمشروع لا بالتوظيف — نرسل لك النطاق والسعر، وتقرر.','عمل عن بُعد · بالمشروع · دفع بالعملة التي تختار']],
+
+  tagHow:'المسار', hHow:'من رسالتك إلى نظام يعمل',
+  steps:[
+    ['رسالة','تكتب ما تحتاجه في سطرين. نردّ خلال يومَي عمل.'],
+    ['مكالمة 30 دقيقة','نفهم المشكلة لا التقنية. نخرج بقرار: نكمل أم لا.'],
+    ['عرض سعر ونطاق','سعر ثابت وقائمة صريحة بما هو خارج النطاق. مجاناً وبلا التزام.'],
+    ['تنفيذ ومعاينة','تسليم كل أسبوعين على بيئة اختبار — لا تنتظر شهوراً لترى شيئاً.'],
+    ['تسليم وضمان','الشيفرة والوثائق والصلاحيات كلها لك، مع ضمان عيوب مكتوب.']],
+
+  tagFaq:'أسئلة صريحة', hFaq:'أجوبة بلا مجاملة',
+  faq:[
+    ['أنا خارج موريتانيا — كيف تضمنون العمل عن بُعد؟','العمل كله عن بُعد أصلاً: نطاق مكتوب، ومعاينة كل أسبوعين على بيئة اختبار مفتوحة لك، ومكالمة أسبوعية في وقت يناسب منطقتك. لن تنتظر شهراً لترى شيئاً. وإن كنتَ في الخليج أو أوروبا فالفارق الزمني مع نواكشوط ساعتان إلى أربع — أي يوم عمل مشترك كامل.'],
+    ['لماذا تختلف الأسعار بين المناطق؟','لأن الكلفة والقدرة الشرائية تختلفان. كل شركة عالمية تفعل هذا، لكن معظمها لا يقوله. نحن نقوله ونعرض الجدول كاملاً. والسعر المعروض هو سعر منطقتك أنت، وهو ثابت في العقد بغضّ النظر عن جنسيتك.'],
+    ['كيف أدفع من خارج موريتانيا؟','تحويل بنكي دولي، أو Wise، أو أي وسيلة تناسب بلدك نتفق عليها في العقد. الدفع على ثلاث مراحل: 40% عند التوقيع، 30% عند قبول التصميم، 30% عند التسليم.'],
+    ['هل السعر ثابت أم يتغير؟','ثابت للنطاق المكتوب في العقد. أي طلب خارج ذلك النطاق يُسعَّر في ملحق تُوقّعه قبل التنفيذ. لن تصلك فاتورة لم تكن تعرفها.'],
+    ['لمن تعود ملكية الشيفرة؟','لك بالكامل عند السداد النهائي — الشيفرة والوثائق وصلاحيات الوصول. لسنا وسيطاً تبقى رهينته.'],
+    ['وجدتُ من يعرض أرخص — لماذا أدفع لكم؟','لأن السعر ليس كل شيء في الفاتورة. اسأل الأرخص خمسة أسئلة: هل يوقّع عقداً ونطاقاً مكتوباً؟ هل يعطيك الشيفرة والصلاحيات؟ هل يضمن العيوب كتابةً؟ من يخدمك إن مرض أو سافر؟ وهل بنى نظاماً حقيقياً من قبل أم موقعاً فقط؟ إن أجاب بنعم على الخمسة فخذه — لا نطلب منك أن تدفع أكثر بلا سبب.'],
+    ['ما اللغات التي تعملون بها؟','العربية والفرنسية والإنجليزية — في الواجهات والوثائق والاجتماعات. المواقع متعددة اللغات مع دعم كامل لاتجاه الكتابة من اليمين ومن اليسار.'],
+    ['هل تعملون مع الأفراد أم المؤسسات فقط؟','الاثنان. لكننا سنقول لك بصراحة إن كان ما تطلبه أكبر من حاجتك — البطاقة الرقمية تكفي كثيرين ممن يظنون أنهم يحتاجون موقعاً كاملاً.']],
+
+  tagCt:'ابدأ', hCt:'أخبرنا بما تحتاجه',
+  pCt:'املأ الحقول واختر طريقة الإرسال. لا تحتاج كتابة أي شيء آخر — الرسالة تُبنى تلقائياً.',
+  lName:'اسمك', lOrg:'اسم المؤسسة (اختياري)', lCountry:'البلد والمدينة', lSvc:'ما الذي تحتاجه؟',
+  lWhen:'متى تحتاجه جاهزاً؟', lBudget:'الميزانية التي رصدتها', lMsg:'اشرح المشكلة في سطرين',
+  when:['خلال شهر','خلال 2–3 أشهر','خلال 6 أشهر','لم أحدد بعد'],
+  budget:['أقل من الباقة الأساسية','في حدود الباقة الأساسية','ضعف الباقة الأساسية','أعلى — مشروع كبير','أفضّل أن تقترحوا أنتم'],
+  sendWa:'أرسل عبر واتساب', sendMail:'أرسل بالبريد',
+  privacy:'هذه الصفحة لا تحفظ بياناتك ولا ترسلها لأي طرف — الزر يفتح تطبيقك فقط.',
+  cinfo:[['المسؤول','شعيب'],['واتساب','+222 49 14 93 68'],['البريد','med.mokhtar66@yahoo.fr'],['المقر','نواكشوط، موريتانيا']],
+  fTag:'فرع التقنية لمجموعة بَيْدَر · نعمل عن بُعد عالمياً', fRights:'© 2026 RAQEEM · BAYDAR Group',
+  floatT:'جاهز للبدء؟', floatS:'عرض سعر مكتوب خلال يومَي عمل — مجاناً', floatWa:'واتساب', floatMail:'بريد',
+  msgIntro:'السلام عليكم', msgFrom:'وصلتني صفحة رَقِيم', msgAbout:'مهتم بخدمة',
+  mName:'الاسم', mOrg:'المؤسسة', mCountry:'البلد', mSvc:'الخدمة', mWhen:'الموعد', mBudget:'الميزانية', mNeed:'الحاجة',
+  mailSubj:'طلب عرض سعر — رَقِيم',
+},
+
+en:{
+  brand:'RAQEEM',
+  badge:'Founding offer — first 3 clients worldwide',
+  h1:'We didn’t learn at our clients’ expense — |we built our own systems first|.',
+  lead:'RAQEEM is a software studio from BAYDAR Group in Nouakchott. We built and ran, in-house, the systems of three education institutions, a retail store and two fintech products — then opened that capability to the world. We work remotely with clients across Africa, the Gulf, Europe and North America.',
+  ctaWa:'Chat on WhatsApp', ctaMail:'Email us', ctaPrices:'See full pricing ↓',
+  trust:[['6','systems we built ourselves'],['3','working languages: AR · EN · FR'],['90','day defect warranty'],['0','surprises on the invoice']],
+  reach:['🌍 Working remotely with','🇲🇷 West Africa','🇸🇦 The Gulf','🇪🇺 Europe','🇨🇦 Canada','🇺🇸 United States'],
+
+  tagPain:'Sound familiar?', hPain:'Three stories we hear in every country',
+  pPain:'The country changes; the problem doesn’t. An organisation buying software with no contract and no written scope suffers the same way in Nouakchott and in Montreal.',
+  pains:[
+    ['“I paid and got nothing.”','A developer took half the money and stopped replying. No contract, no written scope, no code in your hands.'],
+    ['“The invoice doubled.”','The price started at one number and ended at twice that, because nobody wrote down what was in scope and what wasn’t.'],
+    ['“It ran for a month, then died.”','No documentation, no access credentials, nobody knows how it was built. You became hostage to one person.']],
+
+  tagSvc:'Services', hSvc:'Tap what you need — it opens a ready-made message',
+  pSvc:'Every service has a written scope, a known duration and a published starting price. Anything outside the scope is quoted in a change order before it is built, not after.',
+  starRib:'Fastest', askBtn:'Ask about this service', from:'From',
+
+  hOffer:'The founding offer — and why it exists at all',
+  pOffer:'We are new as a service and we need three projects to show the clients who come next. So this isn’t a free discount — it’s an explicit trade: you get a better price, we get the right to show your work.',
+  tiers:[
+    ['First 3 clients','30% off any package','In exchange for our right to show the project in our portfolio and name your organisation as a reference.','Decline the showcase right and the price stays full — that is completely fine.'],
+    ['First 10 clients','6 months hosting & maintenance free','Security updates, backups and support within two business days.','We don’t cut the price here — we add value. Cutting price without cutting scope means we padded it first.'],
+    ['Everyone','A written quote, free','Detailed scope, timeline and a fixed price — no obligation, within two business days.','If the service isn’t right for you we will say so instead of selling you something you don’t need.']],
+
+  tagProof:'The difference', hProof:'When you ask “have you done this before?”',
+  pProof:'We don’t pull out a slide deck. We open the system in the meeting and run it — wherever you are.',
+  proof:[
+    ['An education group','Es-Salam University · Ed-Dorra International Centre · Sonbola School — we know the pain of enrolment, fees and results because we run them, not because we read about them.'],
+    ['A retail store','Mazaya — we know how a customer actually pays and why they postpone a purchase, from the till and not from a report.'],
+    ['Two fintech products','WASL and YOSR — a wallet, payments and murabaha system with a double-entry ledger and 48 automated tests. The hardest thing to build, and we built it.']],
+
+  tagPrice:'Transparency', hPrice:'Published prices — varying by your region, not by your face',
+  pPrice:'Most people in this field publish no price at all. We do. Prices differ by region because cost and purchasing power differ — every global company does this, we simply say it out loud. Pick your region at the top of the page.',
+  th:['Service','From','Duration','The basic package includes'],
+  priceRule:'Our negotiating rule: the price never falls alone — the scope falls and the price follows.',
+
+  tagDoors:'Three doors', hDoors:'Three ways to work with us',
+  pDoors:'Not everyone reading this wants to buy — and some of the most valuable relationships start at door two or three.',
+  doors:[
+    ['Client','You need a website, a platform or a system. We start with a 30-minute call, then a free written quote, and you pay nothing before the scope is signed.','Start below ↓'],
+    ['Referral partner','Know an organisation that needs what we build? Refer them and take 10% of the first project value, paid when we receive the first instalment.','10% commission · paid by transfer'],
+    ['Technical collaborator','A developer, designer or project manager outside Mauritania? We are building a per-project collaborator network, not a payroll — we send you the scope and the fee, you decide.','Remote · per project · paid in your currency']],
+
+  tagHow:'The path', hHow:'From your message to a system that runs',
+  steps:[
+    ['A message','Two lines about what you need. We reply within two business days.'],
+    ['A 30-minute call','We understand the problem, not the technology. We leave with a decision.'],
+    ['Quote and scope','A fixed price and an explicit out-of-scope list. Free and without obligation.'],
+    ['Build and review','A delivery every two weeks to a test environment — no waiting months to see something.'],
+    ['Handover and warranty','Code, documentation and access are all yours, with a written defect warranty.']],
+
+  tagFaq:'Straight questions', hFaq:'Answers without flattery',
+  faq:[
+    ['I’m outside Mauritania — how do you guarantee remote work?','The work is remote by default: a written scope, a delivery every two weeks to a test environment open to you, and a weekly call in your timezone. You will not wait a month to see something. If you are in the Gulf or Europe the offset from Nouakchott is two to four hours — a full shared working day.'],
+    ['Why do prices differ by region?','Because cost and purchasing power differ. Every global company does this; most just don’t admit it. We publish the whole table. The price you see is your region’s price, and it is fixed in the contract regardless of your nationality.'],
+    ['How do I pay from abroad?','International bank transfer, Wise, or whatever suits your country — agreed in the contract. Payment is in three stages: 40% on signature, 30% on design acceptance, 30% on delivery.'],
+    ['Is the price fixed or does it move?','Fixed for the scope written in the contract. Anything outside it is priced in a change order you sign before it is built. No invoice will reach you that you did not already know about.'],
+    ['Who owns the code?','You do, entirely, on final payment — code, documentation and access credentials. We are not a middleman you stay hostage to.'],
+    ['I found someone cheaper — why pay you?','Because price isn’t the whole invoice. Ask the cheaper option five questions: do they sign a contract and a written scope? Do they hand over the code and credentials? Do they warrant defects in writing? Who serves you if they fall ill or travel? And have they ever built a real system, or only a website? If the answer is yes five times, take them — we won’t ask you to pay more for no reason.'],
+    ['Which languages do you work in?','Arabic, French and English — in interfaces, documentation and meetings. Multilingual sites with full right-to-left and left-to-right support.'],
+    ['Do you work with individuals or only organisations?','Both. But we will tell you honestly if what you are asking for is bigger than your need — the one-pager is enough for many who think they need a full site.']],
+
+  tagCt:'Start', hCt:'Tell us what you need',
+  pCt:'Fill the fields and pick how to send. Nothing else to write — the message is composed for you.',
+  lName:'Your name', lOrg:'Organisation (optional)', lCountry:'Country and city', lSvc:'What do you need?',
+  lWhen:'When do you need it live?', lBudget:'Budget you have set aside', lMsg:'Describe the problem in two lines',
+  when:['Within a month','Within 2–3 months','Within 6 months','Not decided yet'],
+  budget:['Below the basic package','Around the basic package','Twice the basic package','Higher — a large project','I’d rather you propose'],
+  sendWa:'Send via WhatsApp', sendMail:'Send by email',
+  privacy:'This page stores nothing and sends nothing to third parties — the button only opens your own app.',
+  cinfo:[['Contact','Chouaib'],['WhatsApp','+222 49 14 93 68'],['Email','med.mokhtar66@yahoo.fr'],['Base','Nouakchott, Mauritania']],
+  fTag:'The technology arm of BAYDAR Group · working remotely worldwide', fRights:'© 2026 RAQEEM · BAYDAR Group',
+  floatT:'Ready to start?', floatS:'A written quote within two business days — free', floatWa:'WhatsApp', floatMail:'Email',
+  msgIntro:'Hello', msgFrom:'I found the RAQEEM page', msgAbout:'Interested in',
+  mName:'Name', mOrg:'Organisation', mCountry:'Country', mSvc:'Service', mWhen:'Timing', mBudget:'Budget', mNeed:'Need',
+  mailSubj:'Quote request — RAQEEM',
+},
+
+fr:{
+  brand:'RAQEEM',
+  badge:'Offre de lancement — 3 premiers clients dans le monde',
+  h1:'Nous n’avons pas appris aux frais de nos clients — |nous avons bâti nos systèmes d’abord|.',
+  lead:'RAQEEM est un studio logiciel du Groupe BAYDAR à Nouakchott. Nous avons construit et exploité en interne les systèmes de trois établissements éducatifs, d’un commerce de détail et de deux produits fintech — puis ouvert cette capacité au monde. Nous travaillons à distance avec des clients en Afrique, au Golfe, en Europe et en Amérique du Nord.',
+  ctaWa:'Discuter sur WhatsApp', ctaMail:'Nous écrire', ctaPrices:'Voir tous les tarifs ↓',
+  trust:[['6','systèmes bâtis par nous'],['3','langues de travail : AR · EN · FR'],['90','jours de garantie'],['0','surprise sur la facture']],
+  reach:['🌍 À distance avec','🇲🇷 Afrique de l’Ouest','🇸🇦 Le Golfe','🇪🇺 Europe','🇨🇦 Canada','🇺🇸 États-Unis'],
+
+  tagPain:'Cela vous parle ?', hPain:'Trois histoires entendues dans chaque pays',
+  pPain:'Le pays change ; le problème non. Une organisation qui achète du logiciel sans contrat ni périmètre écrit souffre pareillement à Nouakchott et à Montréal.',
+  pains:[
+    ['« J’ai payé et rien reçu. »','Un développeur a pris la moitié puis a cessé de répondre. Pas de contrat, pas de périmètre, pas de code entre vos mains.'],
+    ['« La facture a doublé. »','Le prix a commencé à un chiffre et fini au double, faute d’avoir écrit ce qui était dans le périmètre et ce qui n’y était pas.'],
+    ['« Ça a marché un mois, puis plus rien. »','Aucune documentation, aucun accès, personne ne sait comment c’est bâti. Vous voilà otage d’une seule personne.']],
+
+  tagSvc:'Services', hSvc:'Cliquez sur ce qu’il vous faut — un message prêt s’ouvre',
+  pSvc:'Chaque service a un périmètre écrit, une durée connue et un prix de départ publié. Hors périmètre : un avenant chiffré avant réalisation, jamais après.',
+  starRib:'Le plus rapide', askBtn:'Poser une question', from:'À partir de',
+
+  hOffer:'L’offre de lancement — et pourquoi elle existe',
+  pOffer:'Nous sommes nouveaux comme prestataire et il nous faut trois projets à montrer aux clients suivants. Ce n’est donc pas une remise gratuite mais un échange explicite : vous obtenez un meilleur prix, nous obtenons le droit de montrer votre projet.',
+  tiers:[
+    ['3 premiers clients','−30 % sur toute formule','En échange du droit de présenter le projet dans nos réalisations et de citer votre organisation en référence.','Refusez ce droit et le prix reste plein — cela ne pose aucun problème.'],
+    ['10 premiers clients','6 mois d’hébergement et maintenance offerts','Mises à jour de sécurité, sauvegardes et support sous deux jours ouvrés.','Ici nous n’abaissons pas le prix, nous ajoutons de la valeur. Baisser sans réduire le périmètre voudrait dire que nous avions gonflé.'],
+    ['Pour tous','Un devis écrit, gratuit','Périmètre détaillé, calendrier et prix ferme — sans engagement, sous deux jours ouvrés.','Si le service ne vous convient pas, nous le dirons plutôt que de vous vendre l’inutile.']],
+
+  tagProof:'La différence', hProof:'Quand vous demandez « l’avez-vous déjà fait ? »',
+  pProof:'Nous ne sortons pas une présentation. Nous ouvrons le système en réunion et le faisons tourner — où que vous soyez.',
+  proof:[
+    ['Un groupe éducatif','Université Es-Salam · Centre International Ed-Dorra · École Sonbola — nous connaissons les inscriptions, les frais et les résultats parce que nous les gérons.'],
+    ['Un commerce de détail','Mazaya — nous savons comment le client paie réellement et pourquoi il reporte un achat, depuis la caisse et non depuis un rapport.'],
+    ['Deux produits fintech','WASL et YOSR — portefeuille, paiements et mourabaha, comptabilité en partie double et 48 tests automatisés. Le plus difficile à bâtir, et nous l’avons bâti.']],
+
+  tagPrice:'Transparence', hPrice:'Prix publiés — variables selon votre région, pas selon votre visage',
+  pPrice:'La plupart des acteurs ne publient aucun prix. Nous, si. Les prix varient par région parce que le coût et le pouvoir d’achat varient — toute entreprise mondiale le fait, nous le disons simplement. Choisissez votre région en haut de page.',
+  th:['Service','À partir de','Durée','La formule de base comprend'],
+  priceRule:'Notre règle de négociation : le prix ne baisse jamais seul — le périmètre baisse et le prix suit.',
+
+  tagDoors:'Trois portes', hDoors:'Trois façons de travailler avec nous',
+  pDoors:'Tous ceux qui lisent cette page ne veulent pas acheter — et certaines des meilleures relations commencent par la porte deux ou trois.',
+  doors:[
+    ['Client','Vous avez besoin d’un site, d’une plateforme ou d’un système. On commence par un appel de 30 minutes, puis un devis écrit gratuit ; vous ne payez rien avant la signature du périmètre.','Commencer ci-dessous ↓'],
+    ['Apporteur d’affaires','Vous connaissez une organisation qui a ce besoin ? Recommandez-la et touchez 10 % du montant du premier projet, versés dès notre premier encaissement.','10 % de commission · par virement'],
+    ['Collaborateur technique','Développeur, designer ou chef de projet hors de Mauritanie ? Nous bâtissons un réseau de collaborateurs au projet, pas une masse salariale — nous envoyons le périmètre et la rémunération, vous décidez.','À distance · au projet · payé dans votre devise']],
+
+  tagHow:'Le parcours', hHow:'De votre message à un système qui tourne',
+  steps:[
+    ['Un message','Deux lignes sur votre besoin. Réponse sous deux jours ouvrés.'],
+    ['Un appel de 30 min','Comprendre le problème, pas la technologie. On en sort avec une décision.'],
+    ['Devis et périmètre','Prix ferme et hors-périmètre explicite. Gratuit et sans engagement.'],
+    ['Réalisation et revues','Une livraison toutes les deux semaines sur un environnement de test.'],
+    ['Livraison et garantie','Code, documentation et accès vous appartiennent, avec garantie écrite.']],
+
+  tagFaq:'Questions directes', hFaq:'Réponses sans flatterie',
+  faq:[
+    ['Je suis hors de Mauritanie — comment garantissez-vous le travail à distance ?','Le travail est distant par défaut : périmètre écrit, livraison toutes les deux semaines sur un environnement de test qui vous est ouvert, et un appel hebdomadaire à votre fuseau. Vous n’attendrez pas un mois pour voir quelque chose. Depuis le Golfe ou l’Europe, l’écart avec Nouakchott est de deux à quatre heures — une journée de travail commune complète.'],
+    ['Pourquoi les prix diffèrent-ils selon la région ?','Parce que le coût et le pouvoir d’achat diffèrent. Toute entreprise mondiale le fait ; la plupart ne l’avouent pas. Nous publions le tableau entier. Le prix affiché est celui de votre région, et il est fixé au contrat quelle que soit votre nationalité.'],
+    ['Comment payer depuis l’étranger ?','Virement international, Wise, ou tout moyen adapté à votre pays, convenu au contrat. Paiement en trois temps : 40 % à la signature, 30 % à la validation du design, 30 % à la livraison.'],
+    ['Le prix est-il ferme ?','Ferme pour le périmètre écrit au contrat. Toute demande hors périmètre passe par un avenant signé avant réalisation. Aucune facture surprise.'],
+    ['À qui appartient le code ?','À vous, intégralement, au paiement final — code, documentation et accès. Nous ne sommes pas un intermédiaire dont vous restez otage.'],
+    ['J’ai trouvé moins cher — pourquoi vous payer ?','Parce que le prix n’est pas toute la facture. Posez cinq questions au moins cher : signe-t-il un contrat et un périmètre écrit ? Remet-il le code et les accès ? Garantit-il les défauts par écrit ? Qui vous sert s’il tombe malade ou voyage ? A-t-il déjà bâti un vrai système, ou seulement un site ? Si c’est oui cinq fois, prenez-le — nous ne demandons pas de payer plus sans raison.'],
+    ['Dans quelles langues travaillez-vous ?','Arabe, français et anglais — interfaces, documentation et réunions. Sites multilingues avec prise en charge complète du sens d’écriture.'],
+    ['Travaillez-vous avec des particuliers ?','Oui, comme avec les organisations. Mais nous vous dirons franchement si votre demande dépasse votre besoin — la carte numérique suffit à beaucoup de ceux qui croient avoir besoin d’un site complet.']],
+
+  tagCt:'Commencer', hCt:'Dites-nous ce qu’il vous faut',
+  pCt:'Remplissez les champs et choisissez l’envoi. Rien d’autre à écrire — le message se compose tout seul.',
+  lName:'Votre nom', lOrg:'Organisation (optionnel)', lCountry:'Pays et ville', lSvc:'Que vous faut-il ?',
+  lWhen:'Pour quand ?', lBudget:'Budget prévu', lMsg:'Décrivez le problème en deux lignes',
+  when:['Sous un mois','Sous 2–3 mois','Sous 6 mois','Pas encore décidé'],
+  budget:['Sous la formule de base','Autour de la formule de base','Le double de la formule de base','Plus — grand projet','Je préfère votre proposition'],
+  sendWa:'Envoyer via WhatsApp', sendMail:'Envoyer par e-mail',
+  privacy:'Cette page ne conserve rien et n’envoie rien à des tiers — le bouton ouvre seulement votre application.',
+  cinfo:[['Contact','Chouaib'],['WhatsApp','+222 49 14 93 68'],['E-mail','med.mokhtar66@yahoo.fr'],['Base','Nouakchott, Mauritanie']],
+  fTag:'Le bras technologique du Groupe BAYDAR · à distance dans le monde entier', fRights:'© 2026 RAQEEM · Groupe BAYDAR',
+  floatT:'Prêt à commencer ?', floatS:'Un devis écrit sous deux jours ouvrés — gratuit', floatWa:'WhatsApp', floatMail:'E-mail',
+  msgIntro:'Bonjour', msgFrom:'J’ai vu la page RAQEEM', msgAbout:'Intéressé par',
+  mName:'Nom', mOrg:'Organisation', mCountry:'Pays', mSvc:'Service', mWhen:'Échéance', mBudget:'Budget', mNeed:'Besoin',
+  mailSubj:'Demande de devis — RAQEEM',
+},
+};
+
+/* ══════════════════════ المحرك | Engine ══════════════════════ */
+let L = 'ar', R = 'mr';
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const t = () => T[L];
+
+function detect() {
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+  const lg = (navigator.language || 'ar').toLowerCase();
+  L = lg.startsWith('fr') ? 'fr' : lg.startsWith('ar') ? 'ar' : 'en';
+  if (tz.includes('nouakchott') || lg === 'ar-mr') R = 'mr';
+  else if (/riyadh|dubai|qatar|kuwait|bahrain|muscat|baghdad|amman|beirut|damascus|aden|tehran/.test(tz)) R = 'gulf';
+  else if (tz.startsWith('europe')) R = 'eu';
+  else if (tz.startsWith('america') || tz.startsWith('us/') || tz.startsWith('canada')) R = 'na';
+  else if (tz.startsWith('africa')) R = 'afr';
+  else R = 'gulf';
+}
+
+function money(minor) {
+  const r = REGIONS[R];
+  /* أرقام لاتينية دائماً — حتى في العربية، لأن الصور والعقود بها لاتينية
+     | always Latin digits, even in Arabic, to match images and contracts.
+     الفرنسية تفصل بمسافة غير قابلة للكسر وتضع الرمز بعد الرقم (عرف محلّي)
+     | French uses a non-breaking space and puts the symbol after the number. */
+  const n = L === 'fr'
+    ? minor.toLocaleString('fr-FR').replace(/ /g, ' ')
+    : minor.toLocaleString('en-US');
+  const sym = r.sym[L];
+  const before = r.pos === 'before' && L !== 'fr';
+  return before ? `${sym}${n}` : `${n} ${sym}`;
+}
+
+const waLink = (txt) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+const mailLink = (txt) =>
+  `mailto:${CONFIG.email}?subject=${encodeURIComponent(t().mailSubj)}&body=${encodeURIComponent(txt)}`;
+const open = (url) => window.open(url, '_blank', 'noopener');
+
+function genericMsg() {
+  return `${t().msgIntro} ${CONFIG.contactName[L]},\n${t().msgFrom}.\n\n${t().mName}: `;
+}
+function svcMsg(s) {
+  return `${t().msgIntro} ${CONFIG.contactName[L]},\n${t().msgAbout}: *${s.nm[L]}*\n` +
+         `(${t().from} ${money(s.p[R])} — ${s.dur[L]})\n\n${t().mName}: \n${t().mCountry}: \n${t().mNeed}: `;
+}
+function formMsg() {
+  const v = (id) => ($(id).value || '').trim();
+  return [
+    `${t().msgIntro} ${CONFIG.contactName[L]}, ${t().msgFrom}.`, '',
+    `*${t().mName}:* ${v('#f_name') || '—'}`,
+    `*${t().mOrg}:* ${v('#f_org') || '—'}`,
+    `*${t().mCountry}:* ${v('#f_country') || '—'}`,
+    `*${t().mSvc}:* ${$('#f_svc').value}`,
+    `*${t().mWhen}:* ${$('#f_when').value}`,
+    `*${t().mBudget}:* ${$('#f_budget').value}`, '',
+    `*${t().mNeed}:*`, v('#f_msg') || '—',
+  ].join('\n');
+}
+
+function render() {
+  const d = t(), rtl = L === 'ar';
+  document.documentElement.lang = L;
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+  $('#brandName').textContent = d.brand;
+  const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+
+  set('#t-badge', d.badge);
+  $('#t-h1').innerHTML = d.h1.split('|').map((p, i) => i === 1 ? `<em>${esc(p)}</em>` : esc(p)).join('');
+  set('#t-lead', d.lead);
+  set('#t-ctaWa', d.ctaWa); set('#t-ctaMail', d.ctaMail); set('#t-ctaPrices', d.ctaPrices);
+
+  $('#trust').innerHTML = d.trust.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('#reach').innerHTML = d.reach.map((x, i) =>
+    i === 0 ? `<span><b>${esc(x)}</b></span>` : `<span>${esc(x)}</span>`).join('');
+
+  set('#t-tagPain', d.tagPain); set('#t-hPain', d.hPain); set('#t-pPain', d.pPain);
+  $('#pains').innerHTML = d.pains.map(([q, p]) =>
+    `<div class="pain"><div class="q">${esc(q)}</div><p>${esc(p)}</p></div>`).join('');
+
+  set('#t-tagSvc', d.tagSvc); set('#t-hSvc', d.hSvc); set('#t-pSvc', d.pSvc);
+  $('#svcs').innerHTML = SERVICES.map((s, i) => `
+    <div class="svc${s.star ? ' star' : ''}">
+      ${s.star ? `<span class="rib">${esc(d.starRib)}</span>` : ''}
+      <div class="ic">${s.ic}</div>
+      <h3>${esc(s.nm[L])}</h3>
+      <p>${esc(s.d[L])}</p>
+      <div class="inc">${esc(s.inc[L])}</div>
+      <div class="from">
+        <div class="p">${esc(money(s.p[R]))}<small>${esc(d.from)}</small></div>
+        <div class="d">${esc(s.dur[L])}</div>
+      </div>
+      <button class="go" data-svc="${i}">💬 ${esc(d.askBtn)}</button>
+    </div>`).join('');
+
+  set('#t-hOffer', d.hOffer); set('#t-pOffer', d.pOffer);
+  $('#tiers').innerHTML = d.tiers.map(([n, h, p, w], i) =>
+    `<div class="tier${i === 0 ? ' hot' : ''}"><div class="n">${esc(n)}</div>
+     <h4>${esc(h)}</h4><p>${esc(p)}</p><div class="why">${esc(w)}</div></div>`).join('');
+
+  set('#t-tagProof', d.tagProof); set('#t-hProof', d.hProof); set('#t-pProof', d.pProof);
+  $('#proof').innerHTML = d.proof.map(([h, p]) =>
+    `<div class="tier"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('');
+
+  set('#t-tagPrice', d.tagPrice); set('#t-hPrice', d.hPrice); set('#t-pPrice', d.pPrice);
+  d.th.forEach((x, i) => set('#th' + (i + 1), x));
+  $('#ptbody').innerHTML = SERVICES.map((s) =>
+    `<tr><td><b>${esc(s.nm[L])}</b></td>
+     <td class="pr">${esc(money(s.p[R]))}<small>${esc(REGIONS[R].nm[L])}</small></td>
+     <td>${esc(s.dur[L])}</td>
+     <td style="font-size:.86rem;color:var(--muted)">${esc(s.inc[L])}</td></tr>`).join('');
+  set('#t-priceRule', d.priceRule);
+
+  set('#t-tagDoors', d.tagDoors); set('#t-hDoors', d.hDoors); set('#t-pDoors', d.pDoors);
+  $('#doors').innerHTML = d.doors.map(([h, p, k], i) =>
+    `<div class="door d${i + 1}"><div class="num">${i + 1}</div>
+     <h3>${esc(h)}</h3><p>${esc(p)}</p><div class="kv">${esc(k)}</div></div>`).join('');
+
+  set('#t-tagHow', d.tagHow); set('#t-hHow', d.hHow);
+  $('#steps').innerHTML = d.steps.map(([h, p]) =>
+    `<div class="step"><div class="n"></div><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('');
+
+  set('#t-tagFaq', d.tagFaq); set('#t-hFaq', d.hFaq);
+  $('#faq').innerHTML = d.faq.map(([q, a]) =>
+    `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+  set('#t-tagCt', d.tagCt); set('#t-hCt', d.hCt); set('#t-pCt', d.pCt);
+  set('#l-name', d.lName); set('#l-org', d.lOrg); set('#l-country', d.lCountry);
+  set('#l-svc', d.lSvc); set('#l-when', d.lWhen); set('#l-budget', d.lBudget); set('#l-msg', d.lMsg);
+  $('#f_svc').innerHTML = SERVICES.map(s => `<option>${esc(s.nm[L])}</option>`).join('');
+  $('#f_when').innerHTML = d.when.map(x => `<option>${esc(x)}</option>`).join('');
+  $('#f_budget').innerHTML = d.budget.map(x => `<option>${esc(x)}</option>`).join('');
+  set('#t-sendWa', d.sendWa); set('#t-sendMail', d.sendMail); set('#t-privacy', d.privacy);
+  $('#cinfo').innerHTML = d.cinfo.map(([k, v]) =>
+    `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
+
+  set('#t-fTag', d.fTag); set('#t-fRights', d.fRights);
+  set('#t-floatT', d.floatT); set('#t-floatS', d.floatS);
+  set('#t-floatWa', d.floatWa); set('#t-floatMail', d.floatMail);
+
+  $('#regionSel').innerHTML = Object.entries(REGIONS).map(([k, r]) =>
+    `<option value="${k}"${k === R ? ' selected' : ''}>${esc(r.nm[L])} · ${r.cur}</option>`).join('');
+  $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === L));
+
+  $$('[data-svc]').forEach(b => b.onclick = () => {
+    const s = SERVICES[+b.dataset.svc];
+    open(REGIONS[R].primary === 'mail' ? mailLink(svcMsg(s)) : waLink(svcMsg(s)));
+  });
+}
+
+/* أحداث | events */
+$$('#langSeg button').forEach(b => b.onclick = () => { L = b.dataset.lang; render(); });
+$('#regionSel').onchange = (e) => { R = e.target.value; render(); };
+$$('[data-cta]').forEach(b => b.onclick = () =>
+  open(b.dataset.cta === 'mail' ? mailLink(genericMsg()) : waLink(genericMsg())));
+$('#sendWa').onclick = () => open(waLink(formMsg()));
+$('#sendMail').onclick = () => open(mailLink(formMsg()));
+
+/* تحذير الإعداد | setup guard */
+if (!/^\d{8,15}$/.test(CONFIG.whatsapp) || CONFIG.whatsapp === '2220000000') {
+  $('#setup').classList.add('on');
+  $('#setup').textContent = '⚠ CONFIG.whatsapp is not set — edit it before publishing this page.';
+}
+
+/* ظهور تدريجي | reveal on scroll */
+const io = new IntersectionObserver((es) => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+$$('.rv').forEach(el => io.observe(el));
+
+detect();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>مولّد صور حملة رَقِيم | RAQEEM campaign image generator</title>
+<style>
+:root{--ink:#16283D;--ink-d:#0C1725;--gold:#C8963E;--gold-l:#E4C489;--teal:#2E8B7A;--cream:#F5F0E6;--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Kufi Arabic","Segoe UI",Arial,sans-serif;background:#888;padding:20px;
+  display:flex;flex-direction:column;gap:20px;align-items:center}
+.frame{position:relative;overflow:hidden;color:#fff;background:var(--ink-d);
+  display:flex;flex-direction:column;justify-content:center}
+.og{width:1200px;height:630px;padding:64px}
+.st{width:1080px;height:1920px;padding:90px 80px}
+.sq{width:1080px;height:1080px;padding:80px}
+.frame::before{content:"";position:absolute;inset-inline-end:-14%;top:-24%;width:62%;aspect-ratio:1;
+  border-radius:50%;background:var(--ink);opacity:.9}
+.frame::after{content:"";position:absolute;inset-inline-start:-12%;bottom:-22%;width:48%;aspect-ratio:1;
+  border-radius:50%;background:var(--gold);opacity:.13}
+.in{position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.st .logo,.sq .logo{margin-bottom:48px}
+.logo svg{flex:none}
+.og .logo svg{width:52px;height:52px}
+.st .logo svg{width:92px;height:92px}
+.sq .logo svg{width:76px;height:76px}
+.logo b{font-weight:800;line-height:1}
+.og .logo b{font-size:1.7rem}.st .logo b{font-size:3rem}.sq .logo b{font-size:2.4rem}
+.logo small{display:block;font-weight:600;color:#8FA3B6;letter-spacing:.14em;line-height:1.5}
+.og .logo small{font-size:.6rem}.st .logo small{font-size:1rem}.sq .logo small{font-size:.85rem}
+.badge{display:inline-block;background:rgba(200,150,62,.18);border:2px solid rgba(228,196,137,.45);
+  color:var(--gold-l);border-radius:999px;font-weight:800}
+.og .badge{padding:.35rem 1rem;font-size:.85rem;margin-bottom:20px}
+.st .badge{padding:.6rem 1.8rem;font-size:1.5rem;margin-bottom:38px}
+.sq .badge{padding:.5rem 1.5rem;font-size:1.25rem;margin-bottom:30px}
+h1{font-weight:800;letter-spacing:-.02em;line-height:1.22}
+.og h1{font-size:3.2rem;margin-bottom:22px;max-width:18ch}
+.st h1{font-size:5rem;margin-bottom:40px}
+.sq h1{font-size:3.7rem;margin-bottom:34px}
+h1 em{font-style:normal;color:var(--gold)}
+p.lead{color:#B9C8D6}
+.og p.lead{font-size:1.2rem;max-width:46ch}
+.st p.lead{font-size:2.15rem;line-height:1.62}
+.sq p.lead{font-size:1.8rem;line-height:1.6}
+.strip{display:flex;gap:1px;background:rgba(255,255,255,.15);border-radius:14px;overflow:hidden}
+.og .strip{margin-top:30px}.st .strip{margin-top:58px}.sq .strip{margin-top:40px}
+.strip div{background:var(--ink-d);flex:1;text-align:center}
+.og .strip div{padding:14px 8px}.st .strip div{padding:32px 12px}.sq .strip div{padding:24px 10px}
+.strip b{display:block;color:var(--gold);font-weight:800;line-height:1.2}
+.og .strip b{font-size:1.4rem}.st .strip b{font-size:2.9rem}.sq .strip b{font-size:2.2rem}
+.strip span{color:#8FA3B6;display:block;line-height:1.4}
+.og .strip span{font-size:.7rem}.st .strip span{font-size:1.15rem}.sq .strip span{font-size:.95rem}
+.cta{background:var(--wa);color:#03301A;border-radius:999px;font-weight:800;display:inline-flex;
+  align-items:center;gap:12px;box-shadow:0 10px 34px rgba(37,211,102,.32)}
+.cta.mail{background:var(--gold);color:#241703;box-shadow:0 10px 34px rgba(200,150,62,.3)}
+.st .cta{padding:1.4rem 3rem;font-size:2.2rem;margin-top:60px}
+.sq .cta{padding:1rem 2.4rem;font-size:1.6rem;margin-top:40px}
+.plist{list-style:none}
+.st .plist li{font-size:2rem;padding:19px 0;border-bottom:2px solid rgba(255,255,255,.12);
+  display:flex;gap:22px;align-items:flex-start;color:#D6E2EC}
+.sq .plist li{font-size:1.5rem;padding:14px 0;border-bottom:2px solid rgba(255,255,255,.12);
+  display:flex;gap:18px;align-items:flex-start;color:#D6E2EC}
+.plist li::before{content:"✓";color:var(--teal);font-weight:800;flex:none}
+.price{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);border-radius:20px}
+.st .price{padding:34px;margin-top:40px}
+.sq .price{padding:26px;margin-top:28px}
+.price .row{display:flex;justify-content:space-between;gap:20px;
+  border-bottom:2px solid rgba(255,255,255,.1)}
+.st .price .row{font-size:1.8rem;padding:15px 0}
+.sq .price .row{font-size:1.35rem;padding:11px 0}
+.price .row:last-child{border:0}
+.price .row b{color:var(--gold);font-weight:800;white-space:nowrap}
+.flags{display:flex;flex-wrap:wrap;gap:10px 18px;color:#93A7BA;font-weight:600}
+.st .flags{margin-top:44px;font-size:1.4rem}
+.sq .flags{margin-top:30px;font-size:1.1rem}
+.og .flags{margin-top:22px;font-size:.85rem}
+.foot{position:absolute;inset-inline:0;bottom:0;z-index:3;text-align:center;color:#7E93A6}
+.st .foot{padding:44px;font-size:1.45rem}
+.sq .foot{padding:32px;font-size:1.1rem}
+.ltr{direction:ltr;text-align:left}
+</style></head><body>
+<div id="out"></div>
+<script>
+/* ══════════════ الأسعار حسب المنطقة | prices by region ══════════════ */
+const P = {
+  mr:   { sym:'أوقية جديدة', pos:'after',  card:18000, site:38000, digi:55000, school:190000, plat:120000 },
+  gulf: { sym:'$',  pos:'before', card:900,   site:1900,  digi:2750,  school:9500,   plat:6000 },
+  eu:   { sym:'€',  pos:'after',  card:1050,  site:2200,  digi:3200,  school:11000,  plat:7000 },
+  na:   { sym:'$',  pos:'before', card:1350,  site:2850,  digi:4100,  school:14000,  plat:9000 },
+};
+const fmt = (region, lang, n) => {
+  const r = P[region];
+  const s = lang === 'fr' ? n.toLocaleString('fr-FR').replace(/ | /g,' ') : n.toLocaleString('en-US');
+  return r.pos === 'before' ? r.sym + s : s + ' ' + r.sym;
+};
+
+/* ══════════════ النصوص | copy ══════════════ */
+const T = {
+ar: { dir:'rtl',
+  sub1:'BAYDAR GROUP · نواكشوط', sub2:'فرع التقنية · مجموعة بَيْدَر', sub3:'BAYDAR GROUP',
+  badge:'عرض التأسيس — أول 3 عملاء',
+  ogH:'موقعك أو نظامك <em>جاهز في 3 أسابيع</em>',
+  ogL:'أسعار معلنة · نطاق مكتوب · ضمان 90 يوماً — من استوديو بَنَى أنظمته بنفسه قبل أن يبيعها.',
+  s1:'أنظمة بنيناها بأنفسنا', s2:'تبدأ الخدمات من', s3:'يوم ضمان', s4:'مفاجآت في الفاتورة',
+  st1H:'ابدأ<br><em>من {card}</em>',
+  st1L:'بسعر تعرفه قبل أن تبدأ،<br>ونطاق مكتوب في العقد،<br>وضمان 90 يوماً.',
+  rows:[['بطاقة رقمية — 5 أيام','card'],['موقع تعريفي','site'],
+        ['رقمنة الإجراءات','digi'],['نظام مدرسة','school']],
+  from:'من ', ctaWa:'💬 راسلنا على واتساب', ctaMail:'✉ راسلنا بالبريد',
+  st1F:'اضغط الرابط في الوصف ↑',
+  st2H:'«دفعتُ<br>وما استلمتُ»', st2L:'سمعناها في كل بلد. ولذلك:',
+  guar:['عقد ونطاق مكتوب قبل أي دفعة','الدفع 40 / 30 / 30 على مراحل',
+        'معاينة كل أسبوعين لا بعد شهور','الشيفرة والصلاحيات ملكك بالكامل',
+        'ضمان عيوب مكتوب حتى 90 يوماً'],
+  ctaQuote:'💬 اطلب عرض سعر مجاني', st2F:'رَقِيم · نعمل عن بُعد مع العالم',
+  sq1H:'ماذا نبني لك؟',
+  svcs:['بطاقة رقمية — من {card}','موقع تعريفي للمؤسسة','رقمنة الإجراءات الورقية',
+        'متجر أو منصة متخصصة','نظام إدارة مدرسة أو مركز تكوين','تطبيق جوال متخصص'],
+  ctaAsk:'💬 الأسعار معلنة — اسأل الآن', sq1F:'ردّ خلال يومي عمل · بالعربية والإنجليزية والفرنسية',
+  sq2H:'لم نتعلّم على<br>حساب عملائنا —<br><em>بنينا أنظمتنا أولاً</em>',
+  sq2L:'ثلاث مؤسسات تعليمية · متجر تجزئة · منتجان ماليان رقميان — كلها بنيناها وشغّلناها داخل المجموعة قبل أن نبيع الخدمة لأحد.',
+  ctaOpen:'💬 افتح أنظمتنا أمامك', sq2F:'رَقِيم · فرع التقنية لمجموعة بَيْدَر',
+  flags:'🌍 غرب أفريقيا · 🕌 الخليج · 🇪🇺 أوروبا · 🇨🇦 كندا · 🇺🇸 أمريكا',
+},
+en: { dir:'ltr', ltr:true,
+  sub1:'BAYDAR GROUP · NOUAKCHOTT', sub2:'TECHNOLOGY ARM · BAYDAR GROUP', sub3:'BAYDAR GROUP',
+  badge:'Founding offer — first 3 clients worldwide',
+  ogH:'Your site or system, <em>live in 3 weeks</em>',
+  ogL:'Published prices · written scope · 90-day warranty — from a studio that built its own systems before selling the service.',
+  s1:'systems we built ourselves', s2:'services start from', s3:'days of warranty', s4:'surprises on the invoice',
+  st1H:'Start<br><em>from {card}</em>',
+  st1L:'A price you know before you begin,<br>a scope written into the contract,<br>and a 90-day warranty.',
+  rows:[['Digital one-pager — 5 days','card'],['Corporate website','site'],
+        ['Paperwork digitisation','digi'],['School system','school']],
+  from:'from ', ctaWa:'💬 Message us on WhatsApp', ctaMail:'✉ Email us',
+  st1F:'Tap the link above ↑',
+  st2H:'“I paid and<br>got nothing.”', st2L:'We hear it in every country. So:',
+  guar:['Contract and written scope before any payment','Payment in 3 stages: 40 / 30 / 30',
+        'A preview every two weeks, not after months','Code and credentials are fully yours',
+        'Written defect warranty up to 90 days'],
+  ctaQuote:'💬 Ask for a free written quote', st2F:'RAQEEM · working remotely worldwide',
+  sq1H:'What can we build?',
+  svcs:['Digital one-pager — from {card}','Corporate website','Paperwork digitisation',
+        'E-commerce or bespoke platform','School or training-centre system','Mobile application'],
+  ctaAsk:'💬 Prices are published — just ask', sq1F:'Reply within two business days · AR / EN / FR',
+  sq2H:'We didn’t learn at<br>our clients’ expense —<br><em>we built ours first</em>',
+  sq2L:'Three education institutions · a retail store · two digital financial products — all built and run inside the group before we sold the service to anyone.',
+  ctaOpen:'💬 See our systems for yourself', sq2F:'RAQEEM · the technology arm of BAYDAR Group',
+  flags:'🌍 West Africa · 🕌 The Gulf · 🇪🇺 Europe · 🇨🇦 Canada · 🇺🇸 United States',
+},
+fr: { dir:'ltr', ltr:true,
+  sub1:'BAYDAR GROUP · NOUAKCHOTT', sub2:'PÔLE TECHNOLOGIQUE · BAYDAR GROUP', sub3:'BAYDAR GROUP',
+  badge:'Offre de lancement — 3 premiers clients',
+  ogH:'Votre site ou système, <em>en ligne en 3 semaines</em>',
+  ogL:'Prix publiés · périmètre écrit · garantie 90 jours — par un studio qui a bâti ses propres systèmes avant de vendre le service.',
+  s1:'systèmes bâtis en interne', s2:'les services démarrent à', s3:'jours de garantie', s4:'surprise sur la facture',
+  st1H:'À partir<br><em>de {card}</em>',
+  st1L:'Un prix connu avant de commencer,<br>un périmètre écrit au contrat,<br>et 90 jours de garantie.',
+  rows:[['Carte numérique — 5 jours','card'],['Site vitrine','site'],
+        ['Dématérialisation','digi'],['Gestion scolaire','school']],
+  from:'dès ', ctaWa:'💬 Écrivez-nous sur WhatsApp', ctaMail:'✉ Écrivez-nous par e-mail',
+  st1F:'Le lien est en description ↑',
+  st2H:'« J’ai payé et<br>rien reçu. »', st2L:'Nous l’entendons partout. Donc :',
+  guar:['Contrat et périmètre écrits avant tout paiement','Paiement en 3 étapes : 40 / 30 / 30',
+        'Une démo toutes les deux semaines','Le code et les accès sont à vous',
+        'Garantie de défauts écrite, 90 jours'],
+  ctaQuote:'💬 Demandez un devis écrit gratuit', st2F:'RAQEEM · à distance, partout dans le monde',
+  sq1H:'Que pouvons-nous bâtir ?',
+  svcs:['Carte numérique — dès {card}','Site vitrine institutionnel','Dématérialisation',
+        'Boutique ou plateforme sur mesure','Gestion scolaire ou centre de formation','Application mobile'],
+  ctaAsk:'💬 Prix publiés — demandez', sq1F:'Réponse sous deux jours ouvrés · AR / EN / FR',
+  sq2H:'Nous n’avons pas appris<br>aux frais des clients —<br><em>nos systèmes d’abord</em>',
+  sq2L:'Trois établissements éducatifs · un commerce de détail · deux produits financiers numériques — tous bâtis et exploités en interne avant d’ouvrir le service.',
+  ctaOpen:'💬 Découvrez nos systèmes', sq2F:'RAQEEM · pôle technologique du Groupe BAYDAR',
+  flags:'🌍 Afrique de l’Ouest · 🕌 Golfe · 🇪🇺 Europe · 🇨🇦 Canada · 🇺🇸 États-Unis',
+},
+};
+
+const BRAND = { ar:'رَقِيم', en:'RAQEEM', fr:'RAQEEM' };
+const LOGO = `<svg viewBox="0 0 120 120"><path fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" d="M22 30 A8 8 0 0 1 30 22 H74 L98 46 V90 A8 8 0 0 1 90 98 H30 A8 8 0 0 1 22 90 Z"/><path fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round" d="M38 52 H62 M38 66 H74 M38 80 H56"/><path fill="none" stroke="#C8963E" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" d="M70 74 L80 80 L70 86"/><circle fill="#C8963E" cx="78" cy="52" r="4.6"/></svg>`;
+
+/* ══════════════ التركيبات المطلوبة | the sets to render ══════════════ */
+const SETS = [
+  { key:'ar-mr',   lang:'ar', region:'mr'   },   // موريتانيا — واتساب وفيسبوك المحلي
+  { key:'ar-gulf', lang:'ar', region:'gulf' },   // الخليج — نفس اللغة، سعر بالدولار
+  { key:'en',      lang:'en', region:'na'   },   // كندا وأمريكا ولينكدإن
+  { key:'fr',      lang:'fr', region:'eu'   },   // أوروبا وفرنسا وأفريقيا الفرنكفونية
+];
+
+const out = document.getElementById('out');
+const logo = (d, sub) => `<div class="logo">${LOGO}<div><b>${BRAND[d.__l]}</b><small>${sub}</small></div></div>`;
+
+for (const S of SETS) {
+  const d = { ...T[S.lang], __l: S.lang };
+  const m = (k) => fmt(S.region, S.lang, P[S.region][k]);
+  const fill = (s) => s.replace(/\{card\}/g, m('card'));
+  const cls = d.ltr ? ' ltr' : '';
+  const dir = d.dir;
+  const mailPrimary = S.region === 'eu' || S.region === 'na';
+  const cta1 = mailPrimary ? `<div class="cta mail">${d.ctaMail}</div>` : `<div class="cta">${d.ctaWa}</div>`;
+
+  out.insertAdjacentHTML('beforeend', `
+  <!-- ${S.key} -->
+  <div class="frame og${cls}" dir="${dir}" id="og-${S.key}"><div class="in">
+    ${logo(d, d.sub1)}
+    <span class="badge">${d.badge}</span>
+    <h1>${d.ogH}</h1>
+    <p class="lead">${d.ogL}</p>
+    <div class="strip">
+      <div><b>6</b><span>${d.s1}</span></div>
+      <div><b>${m('card')}</b><span>${d.s2}</span></div>
+      <div><b>90</b><span>${d.s3}</span></div>
+      <div><b>0</b><span>${d.s4}</span></div>
+    </div>
+    <div class="flags">${d.flags}</div>
+  </div></div>
+
+  <div class="frame st${cls}" dir="${dir}" id="st1-${S.key}"><div class="in">
+    ${logo(d, d.sub2)}
+    <span class="badge">${d.badge}</span>
+    <h1>${fill(d.st1H)}</h1>
+    <p class="lead">${d.st1L}</p>
+    <div class="price">
+      ${d.rows.map(([n,k]) => `<div class="row"><span>${n}</span><b>${d.from}${m(k)}</b></div>`).join('')}
+    </div>
+    ${cta1}
+    <div class="flags">${d.flags}</div>
+  </div>
+  <div class="foot">${d.st1F}</div></div>
+
+  <div class="frame st${cls}" dir="${dir}" id="st2-${S.key}"><div class="in">
+    ${logo(d, d.sub2)}
+    <h1>${d.st2H}</h1>
+    <p class="lead" style="margin-bottom:52px">${d.st2L}</p>
+    <ul class="plist">${d.guar.map(g => `<li>${g}</li>`).join('')}</ul>
+    <div class="cta${mailPrimary ? ' mail' : ''}">${d.ctaQuote}</div>
+  </div>
+  <div class="foot">${d.st2F}</div></div>
+
+  <div class="frame sq${cls}" dir="${dir}" id="sq1-${S.key}"><div class="in">
+    ${logo(d, d.sub3)}
+    <h1>${d.sq1H}</h1>
+    <ul class="plist">${d.svcs.map(s => `<li>${fill(s)}</li>`).join('')}</ul>
+    <div class="cta${mailPrimary ? ' mail' : ''}">${d.ctaAsk}</div>
+  </div>
+  <div class="foot">${d.sq1F}</div></div>
+
+  <div class="frame sq${cls}" dir="${dir}" id="sq2-${S.key}"><div class="in">
+    ${logo(d, d.sub3)}
+    <h1>${d.sq2H}</h1>
+    <p class="lead">${d.sq2L}</p>
+    <div class="cta${mailPrimary ? ' mail' : ''}">${d.ctaOpen}</div>
+    <div class="flags">${d.flags}</div>
+  </div>
+  <div class="foot">${d.sq2F}</div></div>`);
+}
+window.__READY = true;
+</script>
+</body></html>
